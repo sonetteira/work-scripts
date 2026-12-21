@@ -16,6 +16,14 @@ Using Windows Powershell
     foreach($o in get-content "orgs.txt") { gh repo list "$o" --no-archived --limit 200 --json nameWithOwner --jq ".[].nameWithOwner" | out-file -filepath "repos.txt" -append}
     ```
 
+    To handle only repo names that start with something specific (for combined classrooms) change PREFIX to the class name and use:
+
+    ```
+    gh repo list [ORG] --no-archived --limit 200 --json nameWithOwner --jq '.[].nameWithOwner' |
+    Where-Object { ($_ -split '/')[1] -like 'PREFIX*' } |
+    Set-Content repos.txt
+    ```
+
 2. Edit list file
     
     Manually edit the file to remove templates, demos, answers, classroom repos.
