@@ -19,7 +19,7 @@ Using Windows Powershell
     To handle only repo names that start with something specific (for combined classrooms) change PREFIX to the class name and use:
 
     ```
-    gh repo list [ORG] --no-archived --limit 200 --json nameWithOwner --jq '.[].nameWithOwner' |
+    gh repo list [ORG] --no-archived --limit 200 --json nameWithOwner --jq '.[] | select(.isTemplate == false) | .nameWithOwner' |
     Where-Object { ($_ -split '/')[1] -like 'PREFIX*' } |
     Set-Content repos.txt
     ```
