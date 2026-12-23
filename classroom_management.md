@@ -8,21 +8,41 @@ Replace CLASSROOM, ORG and LAB-# with the correct values and run:
 gh teacher download <ORG> <CLASSROOM> <LAB-#>
 ```
 
+## Copy assignments into new classroom
+
+Run this to copy assignments from one classroom to another. If the original has locked assignments, uncomment the last line to unlock them. If the loop already ran, just run the unlock line again, don't recopy the assignments.
+
+```powershell
+$src_clsrm = "<SOURCE_CLASSROOM>"
+$trg_clsrm = "<TARGET_CLASSROOM>"
+$org = "<ORG>"
+$asmts = gh teacher assignment list $org $clsrm
+foreach ($asmt in $asmts) {
+    gh teacher assignment reuse $org $asmt --from $src_clsrm --to $trg_clsrm
+    # optionally unlock the assignments (only if they were locked originally)
+    # gh teacher assignment lock $org $trg_clsrm $asmt --unlock
+}
+```
+
 ## Lock all classroom assignments
 
 Replace CLASSROOM and ORG with the correct values and run:
 
 ```powershell
-$clsmr = "<CLASSROOM>"
+$clsrm = "<CLASSROOM>"
 $org = "<ORG>"
-$asmts = gh teacher assignment list $org $clsmr
+$asmts = gh teacher assignment list $org $clsrm
 foreach ($asmt in $asmts) {
-    gh teacher assignment lock $org $clsmr $asmt
+    gh teacher assignment lock $org $clsrm $asmt
 }
 ```
 
-## Copy labs into new classroom
-To do
+## Archive a classroom
+```powershell
+$clsrm = "<CLASSROOM>"
+$org = "<ORG>"
+gh teacher classroom archive $org $clsrm
+```
 
 ## Convert classroom users to outside collaborators
 
@@ -35,7 +55,7 @@ gh teacher classroom list $org --all |
 
 List all classroom members (use just for review)
 ```powershell
-$clsmr = "<CLASSROOM>"
+$clsrm = "<CLASSROOM>"
 $org = "<ORG>"
 gh teacher roster list $org $clsrm > members.txt
 ```
@@ -54,7 +74,7 @@ significant access; conversion does not necessarily reduce those permissions.
 1.  List all student usernames
 
 ```powershell
-$clsmr = "<CLASSROOM>"
+$clsrm = "<CLASSROOM>"
 $org = "<ORG>"
 $roster = gh teacher roster list $org $clsrm --json
 $students = ($roster | ConvertFrom-Json) | 
@@ -106,3 +126,7 @@ $students.username > members.txt
 ```powershell
 gh api --paginate orgs/$org/members --jq '.[].login'
 ```
+
+## Documentation/References
+- https://github.com/foundation50/classroom50/wiki/CLI-Teacher-Guide
+https://github.com/foundation50/classroom50/wiki/gh-teacher
