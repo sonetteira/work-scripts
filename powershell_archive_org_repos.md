@@ -4,7 +4,7 @@ Using Windows Powershell
 
 1. Get a list of unarchived repos
 
-    ``` 
+    ```powershell
     gh repo list [ORG] --no-archived --limit 200 --json nameWithOwner --jq ".[].nameWithOwner" > repos.txt 
     ```
 
@@ -12,13 +12,13 @@ Using Windows Powershell
 
     To run all repos at once (only do this when checking all repos)
 
-    ```
+    ```powershell
     foreach($o in get-content "orgs.txt") { gh repo list "$o" --no-archived --limit 200 --json nameWithOwner --jq ".[].nameWithOwner" | out-file -filepath "repos.txt" -append}
     ```
 
     To handle only repo names that start with something specific (for combined classrooms) change PREFIX to the class name and use:
 
-    ```
+    ```powershell
     gh repo list [ORG] --no-archived --limit 200 --json nameWithOwner --jq '.[] | select(.isTemplate == false) | .nameWithOwner' |
     Where-Object { ($_ -split '/')[1] -like 'PREFIX*' } |
     Set-Content repos.txt
@@ -38,7 +38,7 @@ Using Windows Powershell
 
 3. Archive listed repos
 
-    ```
+    ```powershell
     foreach ($r in get-content "repos.txt") { gh repo archive -y "$r" }
     ```
 
